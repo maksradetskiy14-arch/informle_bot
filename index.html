@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<title>Informle Store</title>
+<style>
+:root{--accent:#2298ef;--accent2:#087bd2;--ink:#172333;--muted:#718096;--line:#e5edf5;--panel:rgba(255,255,255,.88);--shadow:0 14px 40px rgba(43,83,125,.09)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;overflow-x:hidden;color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial,sans-serif;background:radial-gradient(ellipse at 8% 12%,#dff2ff 0,transparent 32%),radial-gradient(ellipse at 92% 38%,#eaf5ff 0,transparent 34%),linear-gradient(145deg,#fafdff,#f1f7fd 58%,#fff);}
+.snow{position:fixed;inset:0;pointer-events:none;z-index:10;overflow:hidden}.flake{position:absolute;top:-18px;color:#8abce7;opacity:.7;user-select:none;animation:fall linear infinite;text-shadow:0 2px 5px #fff}.flake:nth-child(3n){color:#c0dff7;opacity:.9}.flake:nth-child(4n){color:#fff;text-shadow:0 0 5px #80b8e5}@keyframes fall{to{transform:translate3d(var(--drift),110vh,0) rotate(360deg)}}
+.wrap{width:min(940px,100%);margin:auto;padding:20px 22px 110px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 0 58px}.brand{display:flex;align-items:center;gap:12px;font-weight:850;font-size:20px;letter-spacing:-.5px}.logo{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;color:#fff;font-size:23px;background:linear-gradient(145deg,#56b8ff,#087bd2);box-shadow:0 8px 18px #168de533}.sub{display:block;margin-top:2px;color:#8a9aac;font-size:10px;letter-spacing:3px}.top-right{display:flex;align-items:center;gap:9px}.pill{border:1px solid var(--line);background:#ffffffc9;color:#53677e;border-radius:22px;padding:10px 14px;font-size:13px;font-weight:700}.hero{max-width:690px;margin-bottom:34px}.eyebrow{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border:1px solid #d8eaf9;border-radius:30px;background:#ffffffb8;color:#4385b8;font-size:12px;font-weight:800;letter-spacing:.7px;margin-bottom:17px}.hero h1{font-size:clamp(40px,7vw,68px);line-height:.99;letter-spacing:-3px;margin:0 0 18px;font-weight:850}.accent{color:var(--accent)}.hero p{max-width:580px;color:var(--muted);font-size:18px;line-height:1.55;margin:0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:14px;margin:38px 0 18px}.section-title{font-size:31px;letter-spacing:-1px;margin:0 0 6px}.hint{margin:0;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.tile{position:relative;min-height:235px;padding:24px;border:1px solid #e1ebf4;border-radius:27px;background:linear-gradient(145deg,#ffffffed,#f8fbffed);box-shadow:var(--shadow);overflow:hidden;transition:transform .2s,box-shadow .2s}.tile:hover{transform:translateY(-4px);box-shadow:0 18px 45px #3c78ad1c}.tag{display:inline-flex;padding:7px 11px;border-radius:30px;background:#edf7ff;color:#3189ca;font-size:11px;font-weight:850;letter-spacing:.6px}.art{position:absolute;right:22px;top:26px;font-size:60px;filter:drop-shadow(0 8px 9px #6b9fc733)}.tile h3{font-size:30px;letter-spacing:-1px;margin:43px 0 7px}.tile p{margin:0;color:var(--muted);line-height:1.5}.price{margin-top:16px;font-size:16px;font-weight:850;color:#1d7fc5}.go{position:absolute;right:20px;bottom:18px;width:48px;height:48px;border:0;border-radius:16px;background:linear-gradient(145deg,#4eb5ff,#087bd2);color:#fff;font-size:25px;cursor:pointer;box-shadow:0 8px 16px #168de533}.maintenance{margin-top:16px;padding:19px 20px;border:1px dashed #cbd9e7;border-radius:22px;background:#ffffffa8;display:flex;align-items:center;gap:14px}.maintenance .symbol{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:#fff3df;font-size:21px}.maintenance strong{display:block;margin-bottom:3px}.maintenance p{margin:0;color:var(--muted);font-size:14px}.support{margin-top:16px;padding:22px;border-radius:24px;background:linear-gradient(120deg,#e9f5ff,#fff);border:1px solid #dcecf9;display:flex;justify-content:space-between;align-items:center;gap:15px}.support strong{display:block;font-size:18px}.support p{margin:5px 0 0;color:var(--muted);font-size:14px}.support a{color:#087bd2;text-decoration:none;font-weight:850}.support-link{white-space:nowrap;padding:11px 16px;border-radius:14px;background:#fff;border:1px solid #d7e9f8}.note{margin:22px 2px 0;color:#96a5b5;font-size:12px;line-height:1.5}.bottom{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);width:min(900px,calc(100% - 24px));padding:9px;display:flex;justify-content:center;gap:10px;border:1px solid #e2ebf4;border-radius:23px;background:#ffffffdf;backdrop-filter:blur(18px);box-shadow:0 10px 35px #436b901c;z-index:11}.bottom a{color:#8191a2;text-decoration:none;padding:11px 24px;border-radius:15px;font-size:14px;font-weight:700}.bottom a.active{background:#eaf5ff;color:#1688d8}.modal{display:none;position:fixed;inset:0;background:#1b2d4080;z-index:20;place-items:center;padding:20px}.modal.show{display:grid}.dialog{max-width:400px;width:100%;padding:27px;border-radius:25px;background:#fff;border:1px solid var(--line);box-shadow:0 20px 70px #173d5b33}.dialog h3{margin:0 0 9px;font-size:25px}.dialog p{color:var(--muted);line-height:1.55}.dialog button{border:0;border-radius:13px;background:var(--accent);color:#fff;padding:12px 20px;font-weight:800;cursor:pointer}
+@media(max-width:650px){.wrap{padding:14px 14px 105px}.top{margin-bottom:45px}.hero h1{font-size:46px;letter-spacing:-2px}.hero p{font-size:16px}.grid{grid-template-columns:1fr}.tile{min-height:218px}.section-title{font-size:28px}.support{align-items:flex-start;flex-direction:column}.top-right .pill{font-size:11px;padding:9px}.bottom a{padding:10px 18px}}
+.wrap{padding-top:calc(20px + var(--tg-safe-area-inset-top,0px) + var(--tg-content-safe-area-inset-top,0px));padding-bottom:calc(110px + var(--tg-safe-area-inset-bottom,env(safe-area-inset-bottom,0px)))}
+.bottom{bottom:calc(12px + var(--tg-safe-area-inset-bottom,env(safe-area-inset-bottom,0px)))}
+@media(max-width:650px){.wrap{padding-top:calc(14px + var(--tg-safe-area-inset-top,0px) + var(--tg-content-safe-area-inset-top,0px))}}
+.dialog{max-height:100%;overflow:auto}.dialog label{display:block;margin:12px 0 5px;font-size:13px;font-weight:700}.dialog input{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:13px;font:inherit;font-size:16px;color:var(--ink);background:#f8fbff}.dialog .price{margin:12px 0}.dialog .error{color:#c0392b;font-size:13px;min-height:18px;margin:4px 0}.dialog .row{display:flex;gap:9px;flex-wrap:wrap}.dialog button.ghost{background:#eaf5ff;color:#1688d8}.item{padding:12px 14px;margin-bottom:9px;border:1px solid var(--line);border-radius:15px;font-size:14px;line-height:1.5;overflow-wrap:anywhere}.item small{display:block;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="snow" id="snow" aria-hidden="true"></div>
+<main class="wrap">
+<header class="top"><div class="brand"><div class="logo">❄</div><div>Informle Store<span class="sub">DIGITAL GOODS</span></div></div><div class="top-right"><span class="pill">TON · STARS</span></div></header>
+<section class="hero"><div class="eyebrow">✦ DIGITAL STORE</div><h1>Покупай<br>цифровое <span class="accent">легко.</span></h1><p>TON и Telegram Stars — два простых раздела в одном магазине.</p></section>
+<section><div class="section-head"><div><h2 class="section-title">Что покупаем?</h2><p class="hint">Выбери нужный раздел</p></div></div>
+<div class="grid">
+<article class="tile"><span class="tag">TON COIN</span><div class="art">💎</div><h3>TON</h3><p>Курс магазина за 1 TON.</p><div class="price">1 TON = 39 ₴</div><button class="go" data-open="ton" aria-label="Подробнее о TON">→</button></article>
+<article class="tile"><span class="tag">TELEGRAM STARS</span><div class="art">⭐</div><h3>Stars</h3><p>Минимальный заказ — 50 звёзд.</p><div class="price">50 ⭐ — 37,8 ₴</div><button class="go" data-open="stars" aria-label="Подробнее о Stars">→</button></article>
+</div>
+<div class="maintenance"><div class="symbol">🛠️</div><div><strong>Оплата картой — технические работы</strong><p>Раздел временно недоступен. Пожалуйста, загляни позже.</p></div></div>
+<div class="support"><div><strong>Нужна помощь?</strong><p>Поддержка Informle Store</p></div><a class="support-link" href="https://t.me/informle" target="_blank" rel="noopener">@informle ↗</a></div>
+<p class="note">Демонстрационная версия магазина. Цены указаны как заданные настройки макета; приём платежей пока не подключён.</p>
+</section>
+</main>
+<nav class="bottom"><a class="active" href="#">⌂ Главная</a><a href="#" data-open="orders">▤ Заказы</a><a href="#" data-open="profile">♙ Профиль</a></nav>
+<div class="modal" id="modal"><div class="dialog"><h3 id="modal-title">Informle Store</h3><div id="modal-body"></div><div class="row"><button id="send" hidden>Отправить заявку</button><button id="close">Понятно</button></div></div></div>
+<script>
+// Falling snow effect
+const snow=document.getElementById('snow');for(let i=0;i<42;i++){const f=document.createElement('span');f.className='flake';f.textContent=i%5===0?'✧':'❄';f.style.left=Math.random()*100+'%';f.style.fontSize=(9+Math.random()*13)+'px';f.style.animationDuration=(8+Math.random()*13)+'s';f.style.animationDelay=(-Math.random()*18)+'s';f.style.setProperty('--drift',(Math.random()*100-50)+'px');snow.appendChild(f)}
+const $=id=>document.getElementById(id),modal=$('modal'),body=$('modal-body'),send=$('send'),close=$('close');
+const params=new URLSearchParams(location.search),KEY='informle_orders_'+(params.get('uid')||'guest');
+const goods={ton:{title:'TON',price:39,min:1,int:false,amount:'Количество TON',to:'Адрес TON-кошелька',ok:v=>/^[A-Za-z0-9_-]{48}$/.test(v),unit:'TON'},
+stars:{title:'Telegram Stars',price:37.8/50,min:50,int:true,amount:'Количество Stars (от 50)',to:'@username получателя',ok:v=>/^@?[A-Za-z0-9_]{4,32}$/.test(v),unit:'⭐'}};
+const money=n=>n.toFixed(2).replace('.',',')+' ₴';
+function el(tag,text,cls){const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e}
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return []}}
+function show(name){$('modal-title').textContent=name;body.replaceChildren();send.hidden=true;close.textContent='Понятно';close.className='';modal.classList.add('show')}
+function orderForm(type){
+  const g=goods[type];show(g.title);send.hidden=false;close.textContent='Отмена';close.className='ghost';
+  function field(label){const input=el('input');const l=el('label',label);body.append(l,input);return input}
+  const amount=field(g.amount);amount.type='number';amount.min=g.min;amount.value=g.min;amount.inputMode=g.int?'numeric':'decimal';
+  const to=field(g.to),total=el('div','','price'),error=el('div','','error');body.append(total,error);
+  const update=()=>total.textContent='Итого: '+money((+amount.value||0)*g.price);amount.oninput=update;update();
+  send.onclick=()=>{
+    const n=+amount.value,target=to.value.trim();
+    if(!(n>=g.min&&n<=100000)||(g.int&&!Number.isInteger(n))){error.textContent='Количество: от '+g.min+' до 100000'+(g.int?', целое число':'');return}
+    if(!g.ok(target)){error.textContent='Проверьте поле «'+g.to+'»';return}
+    const tg=window.Telegram&&window.Telegram.WebApp;
+    if(!tg||params.get('kb')!=='1'){error.textContent='Откройте магазин кнопкой «Открыть магазин» под полем ввода в боте.';return}
+    const id=Date.now().toString(36).toUpperCase();
+    try{localStorage.setItem(KEY,JSON.stringify([{id,type,n,target,date:new Date().toLocaleString('ru-RU')},...load()].slice(0,30)))}catch(e){}
+    tg.sendData(JSON.stringify({id,type,n,target}));
+  };
+}
+function orders(){
+  show('Заказы');const list=load();
+  if(!list.length){body.append(el('p','Заказов пока нет. Выберите TON или Stars на главной.'));return}
+  list.forEach(o=>{const g=goods[o.type],box=el('div','','item');box.append(el('b',o.n+' '+g.unit+' — '+money(o.n*g.price)),el('small','Заявка №'+o.id+' · '+o.date),el('small','Получатель: '+o.target));body.append(box)});
+}
+function profile(){
+  show('Профиль');const list=load(),user=params.get('username');
+  body.append(el('p','Имя: '+(params.get('name')||'неизвестно (откройте из бота)')),el('p','Username: '+(user?'@'+user:'не указан')),el('p','ID: '+(params.get('uid')||'—')),el('p','Заявок на этом устройстве: '+list.length));
+}
+document.querySelectorAll('[data-open]').forEach(n=>n.addEventListener('click',e=>{e.preventDefault();const k=n.dataset.open;goods[k]?orderForm(k):k==='orders'?orders():profile()}));
+close.onclick=()=>modal.classList.remove('show');modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('show')});
+
+// Telegram Mini App
+const tg=window.Telegram&&window.Telegram.WebApp;
+if(tg){
+  tg.ready();tg.expand();
+  if(tg.isVersionAtLeast('6.1')){tg.setHeaderColor('#fafdff');tg.setBackgroundColor('#fafdff')}
+  document.querySelector('.support-link').addEventListener('click',e=>{if(tg.platform!=='unknown'){e.preventDefault();tg.openTelegramLink(e.currentTarget.href)}});
+}
+document.querySelector('.bottom a.active').addEventListener('click',e=>{e.preventDefault();window.scrollTo({top:0,behavior:'smooth'})});
+</script>
+</body></html>
